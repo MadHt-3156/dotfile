@@ -1,5 +1,12 @@
 local wezterm = require 'wezterm'
 
+-- 設定ファイルがUNCパス経由(\\wsl.localhost\...)で読み込まれる場合、
+-- 同一ディレクトリのモジュールが自動でrequireパスに追加されないため明示的に追加する
+local config_dir = wezterm.config_file:match("(.*[/\\])")
+if config_dir then
+  package.path = config_dir .. "?.lua;" .. package.path
+end
+
 local config = wezterm.config_builder()
 
 ----------------------------------------------------
