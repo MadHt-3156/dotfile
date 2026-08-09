@@ -141,6 +141,26 @@ return {
     -- フォントサイズのリセット
     { key = "0", mods = "CTRL", action = act.ResetFontSize },
 
+    -- 背景透過率調整
+    {
+      key = "phys:Equal",
+      mods = "CTRL|ALT",
+      action = wezterm.action_callback(function(window, pane)
+        local overrides = window:get_config_overrides() or {}
+        overrides.window_background_opacity = math.min((overrides.window_background_opacity or 0.75) + 0.05, 1.0)
+        window:set_config_overrides(overrides)
+      end),
+    },
+    {
+      key = "phys:Minus",
+      mods = "CTRL|ALT",
+      action = wezterm.action_callback(function(window, pane)
+        local overrides = window:get_config_overrides() or {}
+        overrides.window_background_opacity = math.max((overrides.window_background_opacity or 0.75) - 0.05, 0.1)
+        window:set_config_overrides(overrides)
+      end),
+    },
+
     -- タブ切替 Cmd + 数字
     { key = "1", mods = "SUPER", action = act.ActivateTab(0) },
     { key = "2", mods = "SUPER", action = act.ActivateTab(1) },
