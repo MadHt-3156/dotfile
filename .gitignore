@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Neovim (プラグインのキャッシュ等)
+nvim/lazy-lock.json
+
+# gh (認証トークンを含む)
+gh/hosts.yml

@@ -1,0 +1,72 @@
+format = """
+$directory\
+[ ](fg:#8ba4b0 bg:#282727)\
+$git_branch\
+$git_status\
+[ ](fg:#282727)\
+\n$character
+"""
+
+right_format = """
+$cmd_duration\
+$username\
+✨
+$time
+"""
+
+# コマンドラインに1行分のスペースを入れる
+add_newline = true
+
+[username]
+style_user = "white bold"
+style_root = "black bold"
+format = "user: [$user]($style) "
+disabled = false
+
+
+# left_promptとright_promptの間を何で埋めるか設定
+[fill]
+symbol = ' '
+
+[directory]
+style = "fg:#0d0c0c bg:#8ba4b0 bold"
+truncation_length = 10
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = ' 󰌾 '
+read_only_style = 'fg:#c4746e bg:#282727'
+format = '[ $path ]($style)[$read_only]($read_only_style)'
+
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[aws]
+disabled = true
+[gcloud]
+disabled = true
+
+[git_branch]
+symbol = ""
+style = "bg:#282727"
+format = '[[ $symbol $branch ](fg:#a292a3 bg:#282727)]($style)'
+
+[git_status]
+style = "bg:#282727"
+format = '[[($all_status$ahead_behind )](fg:#a292a3 bg:#282727)]($style)'
+
+[cmd_duration]
+min_time = 1
+style = 'fg:#c4b28a'
+format = "[$duration]($style)"
+
+[time]
+disabled = false
+time_format = "%R"
+format = '[[   $time ](fg:#a6a69c)]($style)'
+
+[character]
+vimcmd_symbol = '[V](bold green) '
