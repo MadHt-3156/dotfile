@@ -116,9 +116,9 @@ return {
     -- { key = 'X', mods = 'LEADER', action = act.ActivateKeyTable{ name = 'copy_mode', one_shot =false }, },
     { key = "[", mods = "LEADER", action = act.ActivateCopyMode },
     -- コピー
-    { key = "c", mods = "SUPER", action = act.CopyTo("Clipboard") },
+    { key = "C", mods = "CTRL|SHIFT", action = act.CopyTo("Clipboard") },
     -- 貼り付け
-    { key = "v", mods = "SUPER", action = act.PasteFrom("Clipboard") },
+    { key = "V", mods = "CTRL|SHIFT", action = act.PasteFrom("Clipboard") },
 
     -- Pane作成 leader + r or d
     { key = "d", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
