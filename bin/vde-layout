@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# wezterm のペインレイアウトを一発で組み立てるコマンド。
+# wezterm/command_palette.lua の "Layout: Dev" から `vde-layout dev` として呼ばれる想定。
+set -euo pipefail
+
+layout="${1:-dev}"
+cwd="$PWD"
+main_pane="${WEZTERM_PANE:?wezterm のペイン内で実行してください (WEZTERM_PANE が未設定)}"
+
+# WSL内には wezterm 本体が無く、Windows側の wezterm.exe を interop 経由で呼ぶ必要があるため
+if command -v wezterm >/dev/null 2>&1; then
+	wezterm_bin="wezterm"
+elif command -v wezterm.exe >/dev/null 2>&1; then
+	wezterm_bin="wezterm.exe"
+else
+	echo "vde-layout: wezterm (または wezterm.exe) が見つかりません" >&2
+	exit 1
+fi
+
+case "$layout" in
+dev)
+	# 右側にペインを分割 (開発サーバー用)
+	server_pane=$("$wezterm_bin" cli split-pane --pane-id "$main_pane" --right --percent 40 --cwd "$cwd")
+	# 右側をさらに上下に分割 (Claude Code用)
+	claude_pane=$("$wezterm_bin" cli split-pane --pane-id "$server_pane" --bottom --percent 50 --cwd "$cwd")
+
+	"$wezterm_bin" cli send-text --pane-id "$claude_pane" --no-paste $'claude\n'
+	"$wezterm_bin" cli send-text --pane-id "$main_pane" --no-paste $'nvim\n'
+
+	"$wezterm_bin" cli activate-pane --pane-id "$main_pane"
+	;;
+*)
+	echo "vde-layout: unknown layout '$layout'" >&2
+	exit 1
+	;;
+esac
